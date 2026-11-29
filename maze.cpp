@@ -13,7 +13,7 @@ Maze::Maze() {
    
     for (int i=0; i<21*12; i++){
         map[i]=0;
-        asciiMap[i] = ' '; // un tableau rempli de 0 est pas exploitable (aucun tableau a été chargé)
+        asciiMap[i]=' '; // un tableau rempli de 0 est pas exploitable (aucun tableau a été chargé)
     }
 }
    
@@ -46,19 +46,19 @@ Maze::Maze(std::string filename, int x, int y) {
 void Maze::afficherAscii(){
     for (int i = 0; i < dimX * dimY; i++) {    
        
-        if (i > 0 && i % dimX == 0){
+        if (i > 0 && i % dimX== 0){
             std::cout << std::endl;
         }
 
         if (map[i] == 1) {
             std::cout << "# ";
-        } else if (map[i] == 0) {
+        } else if (map[i]==0) {
             std::cout << ". ";
-        } else if (map[i] == 2) {
+        } else if (map[i]==2) {
             std::cout << "E ";
-        } else if (map[i] == 3) {
+        } else if (map[i]==3) {
             std::cout << "S ";
-        } else if (map[i] == 4) {
+        } else if (map[i]==4) {
             std::cout << "A ";
         } else {
             std::cout << "? ";
@@ -80,7 +80,7 @@ float Maze::distanceEuclidienne() {
     float dx = xSortie - xAgent;
     float dy = ySortie - yAgent;
 
-    return std::sqrt(dx * dx + dy * dy);
+    return std::sqrt(dx*dx+dy*dy);
 }
 
 int Maze::distanceManhattan() {
@@ -93,5 +93,27 @@ int Maze::distanceManhattan() {
     int dx = std::abs(xSortie - xAgent);
     int dy = std::abs(ySortie - yAgent);
 
-    return dx + dy;
+    return dx+dy;
 }
+
+int Maze::getDimX() {
+    return dimX;
+}
+
+int Maze::getDimY() {
+    return dimY;
+}
+
+int Maze::getCase(int x, int y) {
+    if (x < 0 || x >= dimX || y < 0 || y >= dimY) {
+        return -1; //  Valeur d'erreur car les coordonnées sont hors limites
+    } 
+    else {
+        return map[y * dimX + x]; // Retourne la valeur de la case correspondante
+    }   
+}
+
+int Maze::getEntree() {
+    return entree;
+}
+
