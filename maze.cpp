@@ -2,34 +2,12 @@
 #include <fstream>
 #include <string>
 #include <cmath>
-
-class Maze {
-private :
-    int dimX;
-    int dimY;
-    int entree;
-    int sortie;
-    int agent;
-
-    int map[21 * 12];
-    char asciiMap[21 * 12];
-       
-public :
-    Maze();                                  
-    Maze(std::string filename, int x, int y);
-
-    void afficherAscii();                    
-
-    float distanceEuclidienne();            
-    int distanceManhattan();
-   
-   
-};
+#include "maze.h"
 
 Maze::Maze() {
     dimX=21;
     dimY=12;
-    entree=-1; //valeur neutre car il y a pas de -1 dans le fichier toto
+    entree=-1; //valeur neutre car il y a pas de -1 dans le fichier source
     sortie=-1;
     agent=-1;
    
@@ -116,19 +94,4 @@ int Maze::distanceManhattan() {
     int dy = std::abs(ySortie - yAgent);
 
     return dx + dy;
-}
-
-
-//////////////////////////////////////////////////////////
-
-int main() {
-    Maze laby("toto.txt", 21, 12);
-   
-    std::cout << " Affichage du labyrinthe " << std::endl;
-    laby.afficherAscii();
-   
-    std::cout << "Distance euclidienne agent -> sortie : " << laby.distanceEuclidienne() << std::endl;
-    std::cout << "Distance de Manhattan agent -> sortie : " << laby.distanceManhattan() << std::endl;
-
-    return 0;
 }
