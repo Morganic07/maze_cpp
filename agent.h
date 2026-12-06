@@ -16,8 +16,8 @@ class Agent {
     int getX();
     int getY();
 
-    //directions : 0=haut 1=bas 2=gauche 3=droite
-    int observer(Maze& maze, int directions[4]);
+    //directions : 'h'=haut 'b'=bas 'g'=gauche 'd'=droite
+    int observer(Maze& maze, char directions[4]);
 };
 
 #endif

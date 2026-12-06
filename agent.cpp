@@ -27,27 +27,29 @@ int Agent::getY() {
     return y;
 }
 
-// regarde les 4 cases autour, range les directions libres dans le tableau
-// et renvoie combien il y en a
-int Agent::observer(Maze& maze, int directions[4]) {
-    int count = 0;
 
-    if (maze.estLibre(x, y - 1)) {
-        directions[count] = 0;
-        count++;
+
+
+// regarde les 4 cases autour, range les directions libres dans le tableau et renvoie combien il y en a
+int Agent::observer(Maze& maze, char directions[4]) {
+    int nbdispo = 0; //nombre de direction libre
+
+    if (maze.estLibre(x, y - 1)) { //(x,y-1) est la case au dessus de l'agent
+        directions[nbdispo] = 'h';
+        nbdispo++;
     }
-    if (maze.estLibre(x, y + 1)) {
-        directions[count] = 1;
-        count++;
+    if (maze.estLibre(x, y + 1)) { //(x,y+1) est la case en dessous
+        directions[nbdispo] = 'b';
+        nbdispo++;
     }
-    if (maze.estLibre(x - 1, y)) {
-        directions[count] = 2;
-        count++;
+    if (maze.estLibre(x - 1, y)) {//(x-1,y) est la case a gauche
+        directions[nbdispo] = 'g';
+        nbdispo++;
     }
-    if (maze.estLibre(x + 1, y)) {
-        directions[count] = 3;
-        count++;
+    if (maze.estLibre(x + 1, y)) { //(x+1,y) est la case a droite
+        directions[nbdispo] = 'd';
+        nbdispo++;
     }
 
-    return count;
+    return nbdispo;
 }

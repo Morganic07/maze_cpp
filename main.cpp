@@ -18,17 +18,16 @@ int main() {
               << maze.distanceManhattan(agent.getX(), agent.getY()) << std::endl;
 
 
-    int directions[4];
-    int nb = agent.observer(maze, directions);
-    
+    char directions[4];
+    int nbdispo = agent.observer(maze, directions);
+
     std::cout << "Deplacements possibles : " ;
 
-    //directions : 0=haut 1=bas 2=gauche 3=droite
-    for (int i = 0; i < nb; i++) {
-        if (directions[i] == 0) std::cout << "haut " ;
-        if (directions[i] == 1) std::cout << "bas " ;
-        if (directions[i] == 2) std::cout << "gauche " ;
-        if (directions[i] == 3) std::cout << "droite " ;
+    for (int i = 0; i < nbdispo; i++) {
+        if (directions[i] == 'h') std::cout << "haut " ;
+        if (directions[i] == 'b') std::cout << "bas " ;
+        if (directions[i] == 'g') std::cout << "gauche " ;
+        if (directions[i] == 'd') std::cout << "droite " ;
     }
     std::cout << std::endl;
 

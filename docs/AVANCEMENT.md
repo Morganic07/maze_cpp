@@ -47,7 +47,7 @@ sortie sont sur le bord, et sans ce test l'agent lirait en dehors du tableau.
 C'est ici que se gagne le premier bonus : faire porter toute la logique de l'agent par
 `agent.h` / `agent.cpp`.
 
-- [ ] **2.1 Observation** — l'agent récupère la liste des déplacements possibles
+- [x] **2.1 Observation** — l'agent récupère la liste des déplacements possibles
   (haut, bas, gauche, droite) via `maze.estLibre(...)`.
   *Critère :* sur l'entrée de `source.mz`, il ne trouve qu'une seule direction possible.
 - [ ] **2.2 Tirage aléatoire de l'action** — `srand(time(nullptr))` **une seule fois** dans
