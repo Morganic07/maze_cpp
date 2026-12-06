@@ -2,15 +2,14 @@
 #include <fstream>
 #include <string>
 #include <cmath>
-#include <stdexcept>
 #include "maze.h"
 
 Maze::Maze() {
     dimX=21;
     dimY=12;
-    entree=-1;
+    entree=-1; //-1 = pas d'entrée car 0 à 251 sont des vraies cases 
     sortie=-1;
-    for (int i=0; i<dimX*dimY; i++){
+    for (int i=0; i<dimX*dimY; i++){ //pour chaque case, mettre 0 dans la liste map et en ascii afficher des espaces 
         map[i]=0;
         asciiMap[i]=' ';
     }
@@ -23,7 +22,9 @@ Maze::Maze(std::string filename, int x, int y) {
 
     std::ifstream f(filename);
     for (int i=0; i < dimX * dimY; i++) {
-        f >> map[i];
+        f >> map[i]; //lit le cases (nombres) du fichier et le range dans la case i du tableau map 
+
+        //si une de ces cases est 2 ou 3, alors entree/sortie est située case i
         if (map[i] == 2) {
             entree = i;}
         if (map[i] == 3) {
@@ -31,6 +32,7 @@ Maze::Maze(std::string filename, int x, int y) {
     } f.close();
 
 
+    //on convertis les valeurs de map en valeur ascii
     for (int i =0; i < dimX*dimY; i++) {
         if (map[i] == 0) {
             asciiMap[i] = ' ';
@@ -49,23 +51,21 @@ Maze::Maze(std::string filename, int x, int y) {
 void Maze::afficherAscii(){
     for (int i = 0; i < dimX * dimY; i++) {    
         
-        if (i > 0 && i % dimX== 0){
-            std::cout << std::endl;}
+        if (i > 0 && i % dimX== 0){ //si on arrive à la fin d'une ligne 
+            std::cout << std::endl;}//on saute une ligne 
         
-        std::cout << asciiMap[i] << ' '; }
+        std::cout << asciiMap[i] << ' '; }//print les cases du tableau ascii, avec des espaces pour l'esthétique
     
-        std::cout << std::endl;
+        std::cout << std::endl;//esthétique 
 }
 
-void Maze::setAgent(int x, int y) {
+void Maze::dessinerAgent(int x, int y) { //sera appelée dans Agent pour mettre la carte à jour quand l'agent va bouger
 
-    if (x >= dimX || y >= dimY){return;}
-
-    // L'ancienne position 4 retrouve sa valeur normale.
+    //position 4 retrouve sa valeur normale.
     for (int i = 0; i < dimX * dimY; i++) {
-        if (map[i] == 4) {
+        if (map[i] == 4) { //si la case de l'agent était l'entrée/sortie/0, on me à jour map et asciiMap 
             if (i == entree) {
-                map[i] = 2;
+                map[i] = 2; 
                 asciiMap[i] = 'E';
             } else if (i == sortie) {
                 map[i] = 3;
@@ -77,37 +77,32 @@ void Maze::setAgent(int x, int y) {
         }
     }
 
-    // La nouvelle position est representee par 4 dans map et par A en ascii.
-    int index = y * dimX + x;
-    map[index] = 4;
-    asciiMap[y * dimX + x] = 'A';
+    int index = y*dimX + x; //formule pr convertir la position (x,y) de l'agent en index dans un tab 1 dimension
+    map[index] = 4 ; //nouvelle position = 4 dans map 
+    asciiMap[y * dimX + x] = 'A'; //et A dans asciiMap
 }
 
 bool Maze::estLibre(int x, int y) {
-    if (x < 0 || x >= dimX || y < 0 || y >= dimY) {
+    if (x < 0 || x >= dimX || y < 0 || y >= dimY) { //toutes les cases en dehors du plan
         return false;
     }
     int valeur = map[y * dimX + x];
-    return valeur == 0 || valeur == 2 || valeur == 3 || valeur == 4;
+    return valeur == 0 || valeur == 2 || valeur == 3 ; //si valeur est une case vide, une entrée ou une sortie alors ca renvoit true  
 }
 
 bool Maze::estSortie(int x, int y) {
-    if (x < 0 || x >= dimX || y < 0 || y >= dimY) {
-        return false;
-    }
-    return y * dimX + x == sortie;
+    return y * dimX + x == sortie; //si la case est une sortie renvoit True
 }
 
 float Maze::distanceEuclidienne(int xAgent, int yAgent) {
-    // Calcul des coordonnées de la sortie
-    int xSortie = sortie % dimX;
+    //sortie est un indice dans le tableau 1D, donc on doit le convertir en coordonnées (x,y)
+    int xSortie = sortie % dimX; //sortie vaut y*dimX+x , donc on utilise ces formules pr retrouver x et y 
     int ySortie = sortie / dimX;
 
-    // Calcul de la distance euclidienne
-    float dx = xSortie - xAgent;
-    float dy = ySortie - yAgent;
-
-    return std::sqrt(dx*dx+dy*dy);
+    //calcul de la distance euclidienne
+    float a = xSortie - xAgent;
+    float b = ySortie - yAgent;
+    return std::sqrt(a*a+b*b);
 }
 
 int Maze::distanceManhattan(int xAgent, int yAgent) {
@@ -130,12 +125,7 @@ int Maze::getDimY() {
 }
 
 int Maze::getCase(int x, int y) {
-    if (x < 0 || x >= dimX || y < 0 || y >= dimY) {
-        return -1; //  Valeur d'erreur car les coordonnées sont hors limites
-    } 
-    else {
-        return map[y * dimX + x]; // Retourne la valeur de la case correspondante
-    }   
+    return map[y * dimX + x];
 }
 
 int Maze::getEntree() {

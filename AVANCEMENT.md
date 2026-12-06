@@ -19,16 +19,14 @@ d'acceptation est vérifié en lançant le programme, pas seulement quand ça co
 - [x] `Maze` : getters `getDimX`, `getDimY`, `getCase(x, y)`, `getEntree`
 - [x] `Agent` : 3 constructeurs (défaut, paramètres, copie), get/set de `x` et `y`
 
-## Problèmes constatés dans le code actuel
+## Parti pris : code rudimentaire
 
-À corriger en Epic 0, sinon tout le reste est bâti sur du sable.
+Le code doit rester simple, au niveau d'un lycéen. On suppose que tout fonctionne :
+le fichier `.mz` existe et il est parfait, les coordonnées passées aux méthodes sont
+toujours valides. Pas de `try`/`catch`, pas de message d'erreur, pas de contrôle de format.
 
-
-3. `asciiMap` (`maze.h:15`) n'est jamais rempli : le sujet demande pourtant un
-   « tableau 1D des traductions en ascii art ».
-4. `source.mz` ne contient pas de `4` : `agent` vaut `-1`, donc les distances affichées
-   sont calculées sur une position fausse.
-5. Pas de `Makefile` (livrable obligatoire).
+Seule exception : `estLibre` vérifie que la case est dans le labyrinthe. L'entrée et la
+sortie sont sur le bord, et sans ce test l'agent lirait en dehors du tableau.
 
 ---
 
@@ -37,10 +35,8 @@ d'acceptation est vérifié en lançant le programme, pas seulement quand ça co
 - [x] **0.1 Makefile** — compile `maze.cpp`, `agent.cpp`, `main.cpp` en `.o` puis en exécutable `maze`.
   *Critère :* `make` produit `./maze` ; `make clean` supprime `.o` et exécutable ; modifier
   `maze.h` puis `make` recompile bien les fichiers qui l'incluent.
-- [x] **0.2 Chargement robuste** — chemin correct vers `source.mz` (ou nom passé en argument :
-  `./maze sources/source.mz`), test d'ouverture et de lecture, message d'erreur clair.
-  *Critère :* avec un mauvais nom de fichier, le programme affiche une erreur et s'arrête ;
-  avec le bon, le labyrinthe s'affiche identique au fichier.
+- [x] **0.2 Chargement** — le chemin `sources/source.mz` est écrit en dur dans `main`.
+  *Critère :* `./maze` affiche le labyrinthe à l'identique du fichier.
 - [ ] **0.3 Labyrinthes de n'importe quelle taille** (bonus, fait tôt car il change la
   structure de `Maze`, sur laquelle tout le reste s'appuie).
   - `int map[21 * 12]` et `char asciiMap[21 * 12]` deviennent des `std::vector<int>` et
@@ -48,15 +44,10 @@ d'acceptation est vérifié en lançant le programme, pas seulement quand ça co
   - Format `.mz` révisé : une première ligne `largeur hauteur`, puis la grille.
   - Le constructeur devient `Maze(std::string filename)` : les dimensions viennent du fichier,
     plus des paramètres.
-  - Rétrocompatibilité : si la première ligne contient plus de 2 nombres (ancien format),
-    déduire `dimX` du nombre de valeurs de la première ligne et `dimY` du nombre de lignes
-    (`std::getline` + `std::istringstream`). Attention : la ligne 9 de `source.mz` se termine
-    par un espace, le découpage avec `>>` l'ignore sans problème.
-  - Créer `sources/source_v2.mz` (même labyrinthe, avec en-tête) et un petit labyrinthe de
-    test d'une autre taille, par exemple 7 × 5.
-  *Critère :* `source.mz`, `source_v2.mz` et le 7 × 5 se chargent et s'affichent tous
-  correctement ; un fichier dont la grille ne correspond pas à l'en-tête est refusé avec
-  un message d'erreur.
+  - Pas de rétrocompatibilité ni de contrôle : on lit les deux nombres, puis la grille.
+  - Ajouter l'en-tête `21 12` à `source.mz`, et créer un petit labyrinthe de test d'une
+    autre taille, par exemple 7 × 5.
+  *Critère :* `source.mz` et le 7 × 5 se chargent et s'affichent correctement.
   *Difficulté :* modérée, de l'ordre d'une à deux heures. Le seul piège est de n'utiliser
   nulle part 21 ou 12 en dur : toujours `dimX`, `dimY` et l'indice `y * dimX + x`.
 - [ ] **0.4 Remplir `asciiMap` au chargement** — la traduction chiffre → caractère se fait
@@ -66,12 +57,12 @@ d'acceptation est vérifié en lançant le programme, pas seulement quand ça co
 ## Epic 1 — Classe `Maze` complète (obligatoire)
 
 - [ ] **1.1 Placer l'agent** — au départ, l'agent est posé sur l'entrée (le `.mz` n'a pas de 4).
-  Méthode du genre `setAgent(x, y)` qui met à jour `agent` et `asciiMap`.
+  Méthode `dessinerAgent(x, y)` qui met à jour `map` et `asciiMap`.
   *Critère :* l'affichage montre `A` sur l'entrée ; les distances affichées valent
   bien celles de l'entrée à la sortie (calcul à la main sur `source.mz`).
-- [ ] **1.2 Interroger une case** — `estLibre(x, y)` (pas un mur, dans les limites),
-  `estSortie(x, y)`.
-  *Critère :* un bord, un mur, une case vide et la sortie donnent les bonnes réponses.
+- [ ] **1.2 Interroger une case** — `estLibre(x, y)` (pas un mur, et dans le labyrinthe, car
+  l'agent regarde ses voisins depuis le bord), `estSortie(x, y)`.
+  *Critère :* un mur, une case vide et la sortie donnent les bonnes réponses.
 - [ ] **1.3 Affichage ascii soigné** — murs, entrée, sortie, agent, cases déjà visitées
   (trace du parcours). Viser « le plus beau labyrinthe possible » (cf. capture slide 30).
   *Critère :* on distingue à l'œil les 5 éléments ; l'agent et sa trace sont visibles.
@@ -92,7 +83,7 @@ C'est ici que se gagne le premier bonus : faire porter toute la logique de l'age
   - **nombre de pas** : incrémenté à chaque déplacement, retours en arrière compris ;
   - **nombre de cases distinctes visitées** : un `std::vector<bool> visite(dimX * dimY)`,
     le compteur n'augmente que lorsqu'une case passe de `false` à `true`.
-  Prévoir une limite de pas pour ne jamais boucler indéfiniment.
+  Pas de limite de pas : la boucle tourne jusqu'à la sortie.
   *Critère :* l'agent atteint la sortie et le programme affiche les deux compteurs ;
   le nombre de cases distinctes est toujours ≤ au nombre de pas + 1 (la case de départ).
 - [ ] **2.4 Affichage des déplacements** — redessiner le labyrinthe à chaque pas
