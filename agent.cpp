@@ -11,9 +11,9 @@ Agent::Agent(int a, int b) {
     y= b;
 }
 
-Agent::Agent(const Agent& other) {
-    x= other.x;
-    y= other.y;
+Agent::Agent(const Agent& autreAgent) {
+    x= autreAgent.x;
+    y= autreAgent.y;
 }
 
 void Agent::setX(int a) {

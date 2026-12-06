@@ -3,7 +3,7 @@
 #include "agent.h"
 
 int main() {
-    Maze source("source.mz", 21, 12);
+    Maze source("sources/source.mz", 21, 12);
 
     std::cout << " Affichage du labyrinthe " << std::endl;
     source.afficherAscii();
