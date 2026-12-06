@@ -3,22 +3,35 @@
 #include "agent.h"
 
 int main() {
-    Maze source("sources/source.mz", 21, 12);
+    Maze maze("source.mz", 21, 12);
 
-    Agent agent(source.getEntree() % source.getDimX(),
-                source.getEntree() / source.getDimX());
-    source.dessinerAgent(agent.getX(), agent.getY());
+    Agent agent(maze, 3, 1);
+    
 
-    std::cout << "Affichage du labyrinthe" << std::endl;
-    source.afficherAscii();
+    maze.afficherAscii();
 
-    std::cout << "Distance euclidienne agent -> sortie : "
-              << source.distanceEuclidienne(agent.getX(), agent.getY()) << std::endl;
-    std::cout << "Distance de Manhattan agent -> sortie : "
-              << source.distanceManhattan(agent.getX(), agent.getY()) << std::endl;
+    std::cout << "Distance euclidienne agent-sortie : "
+              << maze.distanceEuclidienne(agent.getX(), agent.getY()) << std::endl;
 
-    std::cout << "Position de l'agent :" << std::endl;
-    std::cout << "x : " << agent.getX() << " y : " << agent.getY() << std::endl;
+
+    std::cout << "Distance de Manhattan agent-sortie : "
+              << maze.distanceManhattan(agent.getX(), agent.getY()) << std::endl;
+
+
+    int directions[4];
+    int nb = agent.observer(maze, directions);
+    
+    std::cout << "Deplacements possibles : " ;
+
+    //directions : 0=haut 1=bas 2=gauche 3=droite
+    for (int i = 0; i < nb; i++) {
+        if (directions[i] == 0) std::cout << "haut " ;
+        if (directions[i] == 1) std::cout << "bas " ;
+        if (directions[i] == 2) std::cout << "gauche " ;
+        if (directions[i] == 3) std::cout << "droite " ;
+    }
+    std::cout << std::endl;
+
 
     return 0;
 }

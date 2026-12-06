@@ -14,7 +14,7 @@ main.o: main.cpp maze.h agent.h
 maze.o: maze.cpp maze.h
 	$(CXX) -c maze.cpp
 
-agent.o: agent.cpp agent.h 
+agent.o: agent.cpp agent.h maze.h
 	$(CXX) -c agent.cpp
 
 clean:

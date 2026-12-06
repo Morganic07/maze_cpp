@@ -9,15 +9,6 @@ d'acceptation est vérifié en lançant le programme, pas seulement quand ça co
 
 ---
 
-## Ce qui est déjà fait
-
-- [x] Découpage en `main.cpp`, `maze.h`, `maze.cpp`, `agent.h`, `agent.cpp`
-- [x] `Maze` : constructeur par défaut, constructeur par paramètres (lecture du `.mz` avec `>>`)
-- [x] `Maze` : repérage de l'entrée (2), de la sortie (3) et de l'agent (4) à la lecture
-- [x] `Maze::afficherAscii()` : affichage de base (`#`, `.`, `E`, `S`, `A`)
-- [x] `Maze` : distances euclidienne et de Manhattan agent → sortie
-- [x] `Maze` : getters `getDimX`, `getDimY`, `getCase(x, y)`, `getEntree`
-- [x] `Agent` : 3 constructeurs (défaut, paramètres, copie), get/set de `x` et `y`
 
 ## Parti pris : code rudimentaire
 
@@ -37,35 +28,19 @@ sortie sont sur le bord, et sans ce test l'agent lirait en dehors du tableau.
   `maze.h` puis `make` recompile bien les fichiers qui l'incluent.
 - [x] **0.2 Chargement** — le chemin `sources/source.mz` est écrit en dur dans `main`.
   *Critère :* `./maze` affiche le labyrinthe à l'identique du fichier.
-- [ ] **0.3 Labyrinthes de n'importe quelle taille** (bonus, fait tôt car il change la
-  structure de `Maze`, sur laquelle tout le reste s'appuie).
-  - `int map[21 * 12]` et `char asciiMap[21 * 12]` deviennent des `std::vector<int>` et
-    `std::vector<char>`, redimensionnés à la lecture (`map.resize(dimX * dimY)`).
-  - Format `.mz` révisé : une première ligne `largeur hauteur`, puis la grille.
-  - Le constructeur devient `Maze(std::string filename)` : les dimensions viennent du fichier,
-    plus des paramètres.
-  - Pas de rétrocompatibilité ni de contrôle : on lit les deux nombres, puis la grille.
-  - Ajouter l'en-tête `21 12` à `source.mz`, et créer un petit labyrinthe de test d'une
-    autre taille, par exemple 7 × 5.
-  *Critère :* `source.mz` et le 7 × 5 se chargent et s'affichent correctement.
-  *Difficulté :* modérée, de l'ordre d'une à deux heures. Le seul piège est de n'utiliser
-  nulle part 21 ou 12 en dur : toujours `dimX`, `dimY` et l'indice `y * dimX + x`.
-- [ ] **0.4 Remplir `asciiMap` au chargement** — la traduction chiffre → caractère se fait
+- [x] **0.4 Remplir `asciiMap` au chargement** — la traduction chiffre → caractère se fait
   une fois dans le constructeur, et `afficherAscii()` affiche `asciiMap`.
   *Critère :* l'affichage est identique à avant, mais passe par `asciiMap`.
 
 ## Epic 1 — Classe `Maze` complète (obligatoire)
 
-- [ ] **1.1 Placer l'agent** — au départ, l'agent est posé sur l'entrée (le `.mz` n'a pas de 4).
+- [x] **1.1 Placer l'agent** — au départ, l'agent est posé sur l'entrée (le `.mz` n'a pas de 4).
   Méthode `dessinerAgent(x, y)` qui met à jour `map` et `asciiMap`.
   *Critère :* l'affichage montre `A` sur l'entrée ; les distances affichées valent
   bien celles de l'entrée à la sortie (calcul à la main sur `source.mz`).
-- [ ] **1.2 Interroger une case** — `estLibre(x, y)` (pas un mur, et dans le labyrinthe, car
+- [x] **1.2 Interroger une case** — `estLibre(x, y)` (pas un mur, et dans le labyrinthe, car
   l'agent regarde ses voisins depuis le bord), `estSortie(x, y)`.
   *Critère :* un mur, une case vide et la sortie donnent les bonnes réponses.
-- [ ] **1.3 Affichage ascii soigné** — murs, entrée, sortie, agent, cases déjà visitées
-  (trace du parcours). Viser « le plus beau labyrinthe possible » (cf. capture slide 30).
-  *Critère :* on distingue à l'œil les 5 éléments ; l'agent et sa trace sont visibles.
 
 ## Epic 2 — Agent et exploration (obligatoire)
 
@@ -136,6 +111,10 @@ C'est ici que se gagne le premier bonus : faire porter toute la logique de l'age
   PDF DFS / BFS / A* : agent aléatoire vs aléatoire avec mémoire (évite les cases déjà
   vues) vs BFS vs A* (heuristique = distance de Manhattan, déjà codée). Tableau
   comparatif des états explorés dans le rapport.
+- [ ] **5.6 Affichage ascii soigné** (ancienne 1.3) — murs, entrée, sortie, agent, cases
+  déjà visitées (trace du parcours). Viser « le plus beau labyrinthe possible » (cf. capture
+  slide 30).
+  *Critère :* on distingue à l'œil les 5 éléments ; l'agent et sa trace sont visibles.
 
 ---
 

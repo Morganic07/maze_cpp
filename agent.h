@@ -1,21 +1,23 @@
 #ifndef AGENT_H
 #define AGENT_H
 
+#include "maze.h"
+
 class Agent {
-  
+
   private :
     int x, y;
 
   public :
-    Agent(); // constructeur par défaut
-    Agent(int a, int b); // constructeur avec paramètres
-    Agent(const Agent& other); // constructeur de copie
+    Agent();
+    Agent(Maze& maze, int a, int b); //pose l'agent en (a,b)
+    Agent(Maze& maze); //pose l'agent sur l'entrée du maze
 
-    void setX(int a); 
-    void setY(int b);
     int getX();
     int getY();
 
+    //directions : 0=haut 1=bas 2=gauche 3=droite
+    int observer(Maze& maze, int directions[4]);
 };
 
 #endif
