@@ -59,3 +59,12 @@ int Agent::observer(Maze& maze, char directions[4]) {
 char Agent::choisir(char directions[4], int nbdispo) {
     return directions[rand() % nbdispo]; //rand() % nbdispo donne un nombre entre 0 et nbdispo-1
 }
+
+// change x ou y selon la direction, puis redessine l'agent sur la carte
+void Agent::deplacer(Maze& maze, char direction) {
+    if (direction == 'h') y--; //monter = ligne du dessus
+    if (direction == 'b') y++;
+    if (direction == 'g') x--;
+    if (direction == 'd') x++;
+    maze.dessinerAgent(x, y);
+}

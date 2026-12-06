@@ -5,12 +5,12 @@
 #include "agent.h"
 
 int main() {
-    srand(time(nullptr)); //une seule fois, pour que le hasard change à chaque lancement
+    srand(time(nullptr)); //Pour que le hasard change à chaque lancement
 
     Maze maze("source.mz", 21, 12);
 
-    Agent agent(maze, 3, 1);
-    
+    Agent agent(maze); //agent posé à l'entrée 
+
 
     maze.afficherAscii();
 
@@ -22,23 +22,41 @@ int main() {
               << maze.distanceManhattan(agent.getX(), agent.getY()) << std::endl;
 
 
-    char directions[4]; //tableau vide pour stocker les directions libres autour de l'agent
 
-    //la fonction observer remplit le tableau direction directement, renvoit aussi le nombre de directions libres
-    int nbdispo = agent.observer(maze, directions);
 
-    std::cout << "Deplacements possibles : " ;
+              
+    int nbPas = 0; //chaque déplacement compte, même les retours en arrière
+    int nbCases = 1; //cases différentes visitées, on compte la case de départ
 
-    //le tableau est deja rempli, on le lit juste
-    //on s'arrete à nbdispo pour ne pas afficher les cases vides
-    for (int i = 0; i < nbdispo; i++) {
-        std::cout << directions[i] << " " ;
+    bool visite[21 * 12] = {false}; //visite[i] = true si l'agent est déjà passé sur la case i
+    visite[maze.getEntree()] = true;
+
+    //on avance tant que l'agent n'est pas sur la sortie
+    while (!maze.estSortie(agent.getX(), agent.getY())) {
+
+        char directions[4]; //tableau vide pour stocker les directions libres autour de l'agent
+
+        //la fonction observer remplit le tableau direction directement, renvoit aussi le nombre de directions libres
+        int nbdispo = agent.observer(maze, directions);
+
+        //choisir tire une des nbdispo premieres cases du tableau au hasard
+        char choix = agent.choisir(directions, nbdispo);
+
+        agent.deplacer(maze, choix);
+        nbPas++;
+
+        //si c'est une nouvelle case, on la marque et on la compte
+        int i = agent.getY() * maze.getDimX() + agent.getX();
+        if (!visite[i]) {
+            visite[i] = true;
+            nbCases++;
+        }
     }
-    std::cout << std::endl;
 
-    //choisir tire une des nbdispo premieres cases du tableau au hasard
-    char choix = agent.choisir(directions, nbdispo);
-    std::cout << "Direction choisie : " << choix << std::endl;
+    maze.afficherAscii();
+    std::cout << "Sortie atteinte !" << std::endl;
+    std::cout << "Nombre de pas : " << nbPas << std::endl;
+    std::cout << "Nombre de cases differentes visitees : " << nbCases << std::endl;
 
 
     return 0;

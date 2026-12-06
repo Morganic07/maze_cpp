@@ -19,6 +19,7 @@ class Agent {
     //directions : 'h'=haut 'b'=bas 'g'=gauche 'd'=droite
     int observer(Maze& maze, char directions[4]);
     char choisir(char directions[4], int nbdispo); //tire une direction au hasard
+    void deplacer(Maze& maze, char direction); //avance d'une case dans la direction
 };
 
 #endif
