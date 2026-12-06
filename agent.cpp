@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include "agent.h"
 
 Agent::Agent() {
@@ -52,4 +53,9 @@ int Agent::observer(Maze& maze, char directions[4]) {
     }
 
     return nbdispo;
+}
+
+// tire au hasard une des directions libres trouvées par observer
+char Agent::choisir(char directions[4], int nbdispo) {
+    return directions[rand() % nbdispo]; //rand() % nbdispo donne un nombre entre 0 et nbdispo-1
 }

@@ -50,7 +50,7 @@ C'est ici que se gagne le premier bonus : faire porter toute la logique de l'age
 - [x] **2.1 Observation** — l'agent récupère la liste des déplacements possibles
   (haut, bas, gauche, droite) via `maze.estLibre(...)`.
   *Critère :* sur l'entrée de `source.mz`, il ne trouve qu'une seule direction possible.
-- [ ] **2.2 Tirage aléatoire de l'action** — `srand(time(nullptr))` **une seule fois** dans
+- [x] **2.2 Tirage aléatoire de l'action** — `srand(time(nullptr))` **une seule fois** dans
   `main`, puis `rand() % nbPossibles`.
   *Critère :* deux lancements successifs donnent des parcours différents.
 - [ ] **2.3 Boucle d'exploration** — de l'entrée jusqu'à la sortie, en comptant les
