@@ -9,8 +9,6 @@ private :
     int dimY;
     int entree;
     int sortie;
-    int agent;
-
     int map[21 * 12];
     char asciiMap[21 * 12];
 
@@ -19,9 +17,12 @@ public :
     Maze(std::string filename, int x, int y); // constructeur avec paramètres
 
     void afficherAscii();
+    void setAgent(int x, int y);
+    bool estLibre(int x, int y); //vérif si une case peut etre traversée ()
+    bool estSortie(int x, int y); //verif si une case est une sortie (mm s,i l'agent se trouve sur la case)
 
-    float distanceEuclidienne();
-    int distanceManhattan();
+    float distanceEuclidienne(int agentX, int agentY);
+    int distanceManhattan(int agentX, int agentY);
 
     // l'agent ne peut pas lire la map car les infos sont privées, donc on lui donne des getters pour qu'il puisse accéder aux infos du labyrinthe
     int getDimX();

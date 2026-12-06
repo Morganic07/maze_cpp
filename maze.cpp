@@ -2,76 +2,103 @@
 #include <fstream>
 #include <string>
 #include <cmath>
+#include <stdexcept>
 #include "maze.h"
 
 Maze::Maze() {
     dimX=21;
     dimY=12;
-    entree=-1; //valeur neutre car il y a pas de -1 dans le fichier source
+    entree=-1;
     sortie=-1;
-    agent=-1;
-   
-    for (int i=0; i<21*12; i++){
+    for (int i=0; i<dimX*dimY; i++){
         map[i]=0;
-        asciiMap[i]=' '; // un tableau rempli de 0 est pas exploitable (aucun tableau a été chargé)
+        asciiMap[i]=' ';
     }
 }
    
 Maze::Maze(std::string filename, int x, int y) {
     dimX = x;
     dimY = y;
-    entree = -1;
-    sortie = -1;
-    agent = -1; // Pareil on initialise les valeurs à -1
+
 
     std::ifstream f(filename);
-   
-    for (int i = 0; i < dimX * dimY; i++) {
-        f >> map[i]; // Lit la valeur suivante dans le tableau map    
-       
-        if (map[i]==2){
-            entree=i;
-        }
-        if (map[i]==3){
-            sortie=i;
-        }
-        if (map[i]==4){
-            agent=i;
-        }    
-    }
+    for (int i=0; i < dimX * dimY; i++) {
+        f >> map[i];
+        if (map[i] == 2) {
+            entree = i;}
+        if (map[i] == 3) {
+            sortie = i;}
+    } f.close();
 
-    f.close();
+
+    for (int i =0; i < dimX*dimY; i++) {
+        if (map[i] == 0) {
+            asciiMap[i] = ' ';
+        } else if (map[i] == 1) {
+            asciiMap[i] = '#';
+        } else if (map[i] == 2) {
+            asciiMap[i] = 'E';
+        } else if (map[i] == 3) {
+            asciiMap[i] = 'S';
+        } else if (map[i] ==4){
+            asciiMap[i] = 'A';
+        }
+    }
 }
 
 void Maze::afficherAscii(){
     for (int i = 0; i < dimX * dimY; i++) {    
-       
+        
         if (i > 0 && i % dimX== 0){
-            std::cout << std::endl;
-        }
-
-        if (map[i] == 1) {
-            std::cout << "# ";
-        } else if (map[i]==0) {
-            std::cout << ". ";
-        } else if (map[i]==2) {
-            std::cout << "E ";
-        } else if (map[i]==3) {
-            std::cout << "S ";
-        } else if (map[i]==4) {
-            std::cout << "A ";
-        } else {
-            std::cout << "? ";
-        }
-    }
-    std::cout << std::endl;
+            std::cout << std::endl;}
+        
+        std::cout << asciiMap[i] << ' '; }
+    
+        std::cout << std::endl;
 }
 
-float Maze::distanceEuclidienne() {
-    // Calcul des coordonnées de l'agent
-    int xAgent = agent % dimX;
-    int yAgent = agent / dimX;
+void Maze::setAgent(int x, int y) {
 
+    if (x >= dimX || y >= dimY){return;}
+
+    // L'ancienne position 4 retrouve sa valeur normale.
+    for (int i = 0; i < dimX * dimY; i++) {
+        if (map[i] == 4) {
+            if (i == entree) {
+                map[i] = 2;
+                asciiMap[i] = 'E';
+            } else if (i == sortie) {
+                map[i] = 3;
+                asciiMap[i] = 'S';
+            } else {
+                map[i] = 0;
+                asciiMap[i] = ' ';
+            }
+        }
+    }
+
+    // La nouvelle position est representee par 4 dans map et par A en ascii.
+    int index = y * dimX + x;
+    map[index] = 4;
+    asciiMap[y * dimX + x] = 'A';
+}
+
+bool Maze::estLibre(int x, int y) {
+    if (x < 0 || x >= dimX || y < 0 || y >= dimY) {
+        return false;
+    }
+    int valeur = map[y * dimX + x];
+    return valeur == 0 || valeur == 2 || valeur == 3 || valeur == 4;
+}
+
+bool Maze::estSortie(int x, int y) {
+    if (x < 0 || x >= dimX || y < 0 || y >= dimY) {
+        return false;
+    }
+    return y * dimX + x == sortie;
+}
+
+float Maze::distanceEuclidienne(int xAgent, int yAgent) {
     // Calcul des coordonnées de la sortie
     int xSortie = sortie % dimX;
     int ySortie = sortie / dimX;
@@ -83,9 +110,7 @@ float Maze::distanceEuclidienne() {
     return std::sqrt(dx*dx+dy*dy);
 }
 
-int Maze::distanceManhattan() {
-    int xAgent = agent % dimX;
-    int yAgent = agent / dimX;
+int Maze::distanceManhattan(int xAgent, int yAgent) {
 
     int xSortie = sortie % dimX;
     int ySortie = sortie / dimX;

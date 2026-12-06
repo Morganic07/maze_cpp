@@ -34,10 +34,10 @@ d'acceptation est vérifié en lançant le programme, pas seulement quand ça co
 
 ## Epic 0 — Remise en état
 
-- [ ] **0.1 Makefile** — compile `maze.cpp`, `agent.cpp`, `main.cpp` en `.o` puis en exécutable `maze`.
+- [x] **0.1 Makefile** — compile `maze.cpp`, `agent.cpp`, `main.cpp` en `.o` puis en exécutable `maze`.
   *Critère :* `make` produit `./maze` ; `make clean` supprime `.o` et exécutable ; modifier
   `maze.h` puis `make` recompile bien les fichiers qui l'incluent.
-- [ ] **0.2 Chargement robuste** — chemin correct vers `source.mz` (ou nom passé en argument :
+- [x] **0.2 Chargement robuste** — chemin correct vers `source.mz` (ou nom passé en argument :
   `./maze sources/source.mz`), test d'ouverture et de lecture, message d'erreur clair.
   *Critère :* avec un mauvais nom de fichier, le programme affiche une erreur et s'arrête ;
   avec le bon, le labyrinthe s'affiche identique au fichier.
