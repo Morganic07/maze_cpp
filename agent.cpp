@@ -68,3 +68,38 @@ void Agent::deplacer(Maze& maze, char direction) {
     if (direction == 'd') x++;
     maze.dessinerAgent(x, y);
 }
+
+
+
+// boucle d'exploration : observer, choisir, se déplacer, jusqu'a la sortie
+void Agent::explorer(Maze& maze) {
+    nbPas = 0;
+    nbCases = 1; //la case de départ compte
+
+    int passages[21*12] = {0}; //liste chaque case du labyrinthe, 0 = jamais visitée, 1 = visitée une fois, 2 = visitée deux fois etc... Pour l'instant passage = [0,0,...,0]
+    
+    passages[y*21 + x] = 1; //y*21 + x : indice de la case de départ de l'agent dans le tableau. passage = [0,0,1,...,0]
+
+    //tant que l'agent n'est pas sur la sortie
+    while (maze.estSortie(x, y) == false) { //(x,y) = position de l'agent
+
+        char directions[4];//tab des directions, contiendra (h,b,g,d)
+        int nbdispo = observer(maze, directions); //rempli le tableau directions[] et renvoit cb y en as 
+        char choix = choisir(directions, nbdispo); //choisi une direction au hasard
+        deplacer(maze, choix); //déplace l'agent dans la direction choisie
+        nbPas++;
+
+        passages[y*21 + x]++; //incrémente le nombre de passage sur la nouvelle case de l'agent.
+        if (passages[y*21 + x] == 1) { //premier passage = nouvelle case 
+            nbCases++;
+        }
+    }
+}
+
+int Agent::getNbPas() {
+    return nbPas;
+}
+
+int Agent::getNbCases() {
+    return nbCases;
+}
