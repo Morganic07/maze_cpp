@@ -74,12 +74,14 @@ void Agent::deplacer(Maze& maze, char direction) {
 
 // boucle d'exploration : observer, choisir, se déplacer, jusqu'a la sortie
 void Agent::explorer(Maze& maze, bool animer) {
-    nbPas = 0;
-    nbCases = 1; //la case de départ compte
+    nbpas = 0;
+    nbcases = 1; //la case de départ compte
 
     int passages[21*12] = {0}; //liste chaque case du labyrinthe, 0 = jamais visitée, 1 = visitée une fois, 2 = visitée deux fois etc... Pour l'instant passage = [0,0,...,0]
     
-    passages[y*21 + x] = 1; //y*21 + x : indice de la case de départ de l'agent dans le tableau. passage = [0,0,1,...,0]
+    int dimX = maze.getDimX(); //largeur du labyrinthe, pour calculer l'indice y*dimX + x
+
+    passages[y*dimX + x] = 1; //y*dimX + x : indice de la case de départ de l'agent dans le tableau. passage = [0,0,1,...,0]
 
     //tant que l'agent n'est pas sur la sortie
     while (maze.estSortie(x, y) == false) { //(x,y) = position de l'agent
@@ -88,11 +90,11 @@ void Agent::explorer(Maze& maze, bool animer) {
         int nbdispo = observer(maze, directions); //rempli le tableau directions[] et renvoit cb y en as 
         char choix = choisir(directions, nbdispo); //choisi une direction au hasard
         deplacer(maze, choix); //déplace l'agent dans la direction choisie
-        nbPas++;
+        nbpas++;
 
-        passages[y*21 + x]++; //incrémente le nombre de passage sur la nouvelle case de l'agent.
-        if (passages[y*21 + x] == 1) { //premier passage = nouvelle case 
-            nbCases++;
+        passages[y*dimX + x]++; //incrémente le nombre de passage sur la nouvelle case de l'agent.
+        if (passages[y*dimX + x] == 1) { //premier passage = nouvelle case 
+            nbcases++;
         }
 
         if (animer==true) { //animation : on redessine le labyrinthe à chaque pas
@@ -104,10 +106,10 @@ void Agent::explorer(Maze& maze, bool animer) {
 
 }
 
-int Agent::getNbPas() {
-    return nbPas;
+int Agent::getnbpas() { //recupere nbpas de explorer()
+    return nbpas;
 }
 
-int Agent::getNbCases() {
-    return nbCases;
+int Agent::getnbcases() { //recupere nbcases de explorer()
+    return nbcases;
 }

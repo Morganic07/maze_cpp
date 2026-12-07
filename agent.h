@@ -7,8 +7,8 @@ class Agent {
 
   private :
     int x, y;
-    int nbPas; //chaque déplacement compte, même les retours en arrière
-    int nbCases; //cases différentes visitées, en comptant la case de départ
+    int nbpas; //chaque déplacement compte, même les retours en arrière
+    int nbcases; //cases différentes visitées, en comptant la case de départ
 
   public :
     Agent();
@@ -23,8 +23,8 @@ class Agent {
     void deplacer(Maze& maze, char direction); //avance d'une case dans la direction
     void explorer(Maze& maze, bool animer); //avance au hasard jusqu'a la sortie, animer = true pour voir l'animation
 
-    int getNbPas();//renvoi le nombre de pas effectués
-    int getNbCases();//renvoi le nombre de cases differentes visitées
+    int getnbpas();//renvoi le nombre de pas effectués
+    int getnbcases();//renvoi le nombre de cases differentes visitées
 };
 
 #endif

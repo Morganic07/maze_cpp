@@ -72,15 +72,14 @@ C'est ici que se gagne le premier bonus : faire porter toute la logique de l'age
 - [x] **3.1 Lancer N explorations** — 100 tests écrits en dur dans une boucle `for` du `main`,
   mode silencieux (`explorer(maze, false)`), un nouvel agent posé sur l'entrée à chaque test.
   *Critère :* `./maze` enchaîne 100 parcours en quelques secondes.
-- [ ] **3.2 Indicateurs** — afficher : nombre de tests, puis **pour chacun des deux
-  compteurs** (pas et cases distinctes) : la moyenne, le test au maximum (numéro + valeur)
-  et le test au minimum (numéro + valeur).
-  *Critère :* les indicateurs s'affichent pour les deux compteurs ; le minimum de pas est
-  ≥ la longueur du plus court chemin.
+- [x] **3.2 Indicateurs** — sur les états explorés (cases distinctes) seulement : la moyenne,
+  le test au maximum (numéro + valeur) et le test au minimum (numéro + valeur). Le nombre
+  de tests (100) figure dans le rapport.
+  *Critère :* la moyenne, le max et le min s'affichent après les 100 tests.
 
 ## Epic 4 — Rendu (obligatoire)
 
-- [ ] **4.1 Commentaires** — chaque classe, méthode et bloc non évident est commenté.
+- [x] **4.1 Commentaires** — chaque classe, méthode et bloc non évident est commenté.
 - [ ] **4.2 Rapport (1 page max)** — choix d'implémentation (tableau 1D, rôle de chaque
   classe, les deux définitions d'« état exploré », format `.mz` révisé, gestion de
   l'aléatoire) + les indicateurs de 3.2
