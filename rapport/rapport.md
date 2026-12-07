@@ -1,7 +1,7 @@
 # Rapport maze Morgane Pina ID4
 ## usage de l'ia
-- comprendre des notions (tableau 1D, références, aléatoire, ...)
-- m'aider avec la boucle d'exploration de l'agent. 
+- comprendre des notions 
+- m'aider avec la boucle d'exploration de l'agent
 - m'aider à inclure des images dans ce rapport markdown + convertir ce rapport en pdf 
 
 J'ai relu, questionné et simplifié/modifié par moi meme les bouts de code généré par IA. Je suis entièrement capable de l'expliquer à la ligne près.

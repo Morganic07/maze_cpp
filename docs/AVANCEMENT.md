@@ -83,7 +83,7 @@ C'est ici que se gagne le premier bonus : faire porter toute la logique de l'age
 - [x] **4.2 Rapport (1 page max)** — `rapport/rapport_1page.pdf` : rôle de chaque classe,
   choix d'implémentation (tableau 1D, affichage ascii, aléatoire, états explorés,
   déplacements), indicateurs de 3.2, captures d'écran et bonus.
-- [ ] **4.3 Archive `.zip`** — `maze.h`, `maze.cpp`, `main.cpp`, `agent.h`, `agent.cpp`,
+- [x] **4.3 Archive `.zip`** — `maze.h`, `maze.cpp`, `main.cpp`, `agent.h`, `agent.cpp`,
   `Makefile`, les fichiers `.mz` (ancien et nouveau format), rapport en PDF. Sans `.o`, exécutable ni `.git`.
   *Critère :* dézipper dans un dossier vide, taper `make` puis `./maze` : ça marche du
   premier coup.
