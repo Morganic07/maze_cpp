@@ -1,4 +1,5 @@
-#include <cstdlib> //rand
+#include <cstdlib> //rand et system("clear")
+#include <unistd.h> //usleep
 #include "agent.h"
 
 Agent::Agent() {
@@ -72,7 +73,7 @@ void Agent::deplacer(Maze& maze, char direction) {
 
 
 // boucle d'exploration : observer, choisir, se déplacer, jusqu'a la sortie
-void Agent::explorer(Maze& maze) {
+void Agent::explorer(Maze& maze, bool animer) {
     nbPas = 0;
     nbCases = 1; //la case de départ compte
 
@@ -92,6 +93,12 @@ void Agent::explorer(Maze& maze) {
         passages[y*21 + x]++; //incrémente le nombre de passage sur la nouvelle case de l'agent.
         if (passages[y*21 + x] == 1) { //premier passage = nouvelle case 
             nbCases++;
+        }
+
+        if (animer==true) { //animation : on redessine le labyrinthe à chaque pas
+            system("clear"); //effacer l'écran 
+            maze.afficherAscii();
+            usleep(50000); //pause de 0,05 s
         }
     }
 

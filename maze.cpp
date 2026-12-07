@@ -1,6 +1,6 @@
-#include <iostream>
-#include <fstream>
-#include <cmath>
+#include <iostream> 
+#include <fstream> //std::ifstream
+#include <cmath> //std::sqrt, std::abs
 #include "maze.h"
 
 Maze::Maze() {

@@ -61,8 +61,9 @@ C'est ici que se gagne le premier bonus : faire porter toute la logique de l'age
   Pas de limite de pas : la boucle tourne jusqu'à la sortie.
   *Critère :* l'agent atteint la sortie et le programme affiche les deux compteurs ;
   le nombre de cases distinctes est toujours ≤ au nombre de pas + 1 (la case de départ).
-- [ ] **2.4 Affichage des déplacements** — redessiner le labyrinthe à chaque pas
-  (effacement d'écran `"\033[2J\033[H"` + petite pause), désactivable.
+- [x] **2.4 Affichage des déplacements** — redessiner le labyrinthe à chaque pas
+  (effacement d'écran `system("clear")` + petite pause `usleep`), désactivable par le
+  paramètre `animer` de `explorer`.
   *Critère :* on voit l'agent avancer en mode visuel ; en mode silencieux, rien ne s'affiche
   pendant le parcours.
 

@@ -21,7 +21,7 @@ class Agent {
     int observer(Maze& maze, char directions[4]); //regarde les 4 cases autour, range les directions libres dans le tableau "directions" et renvoi combien y en a
     char choisir(char directions[4], int nbdispo); //tire une direction au hasard
     void deplacer(Maze& maze, char direction); //avance d'une case dans la direction
-    void explorer(Maze& maze); //avance au hasard jusqu'a la sortie
+    void explorer(Maze& maze, bool animer); //avance au hasard jusqu'a la sortie, animer = true pour voir l'animation
 
     int getNbPas();//renvoi le nombre de pas effectués
     int getNbCases();//renvoi le nombre de cases differentes visitées

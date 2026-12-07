@@ -1,8 +1,8 @@
 #include <iostream> 
-#include <cstdlib> 
-#include <ctime> 
-#include "maze.h"
-#include "agent.h"
+#include <cstdlib> //srand
+#include <ctime> //time (sert de graine pour srand)
+#include "maze.h" 
+#include "agent.h" 
 
 int main() {
     srand(time(nullptr)); //Pour que le hasard change à chaque lancement
@@ -20,10 +20,10 @@ int main() {
     std::cout << "distance de Manhattan agent-sortie : "
               << maze.distanceManhattan(agent.getX(), agent.getY()) << std::endl;
 
-    agent.explorer(maze); //l'agent avance au hasard jusqu'a la sortie
+    agent.explorer(maze, true); //l'agent avance au hasard jusqu'a la sortie, true = animation, false = pas d'animation
 
 
-        maze.afficherAscii();
+    maze.afficherAscii();
 
     std::cout << "nb de pas : " << agent.getNbPas() << std::endl;
     std::cout << "nb de cases differentes visitees : " << agent.getNbCases() << std::endl;
