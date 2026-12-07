@@ -1,6 +1,4 @@
 #include <iostream>
-#include <cstdlib>
-#include <ctime>
 #include "maze.h"
 #include "agent.h"
 
@@ -14,19 +12,20 @@ int main() {
 
     maze.afficherAscii();
 
-    std::cout << "Distance euclidienne agent-sortie : "
+    std::cout << "distance euclidienne agent-sortie : "
               << maze.distanceEuclidienne(agent.getX(), agent.getY()) << std::endl;
 
 
-    std::cout << "Distance de Manhattan agent-sortie : "
+    std::cout << "distance de Manhattan agent-sortie : "
               << maze.distanceManhattan(agent.getX(), agent.getY()) << std::endl;
 
     agent.explorer(maze); //l'agent avance au hasard jusqu'a la sortie
 
-    maze.afficherAscii();
-    std::cout << "Sortie atteinte !" << std::endl;
-    std::cout << "Nombre de pas : " << agent.getNbPas() << std::endl;
-    std::cout << "Nombre de cases differentes visitees : " << agent.getNbCases() << std::endl;
+
+        maze.afficherAscii();
+
+    std::cout << "nb de pas : " << agent.getNbPas() << std::endl;
+    std::cout << "nb de cases differentes visitees : " << agent.getNbCases() << std::endl;
 
 
     return 0;

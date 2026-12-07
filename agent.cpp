@@ -1,4 +1,4 @@
-#include <cstdlib>
+#include <iostream>
 #include "agent.h"
 
 Agent::Agent() {
@@ -94,6 +94,7 @@ void Agent::explorer(Maze& maze) {
             nbCases++;
         }
     }
+
 }
 
 int Agent::getNbPas() {
