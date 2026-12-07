@@ -117,14 +117,3 @@ C'est ici que se gagne le premier bonus : faire porter toute la logique de l'age
   *Critère :* on distingue à l'œil les 5 éléments ; l'agent et sa trace sont visibles.
 
 ---
-
-## Calendrier conseillé
-
-| Jour | À faire |
-|---|---|
-| Lun 1 déc. | Epic 0 |
-| Mar 2 déc. | Epic 1 |
-| Mer 3 déc. | Epic 2 |
-| Jeu 4 déc. | Epic 3 + Epic 4 (premier rendu complet, zippé) |
-| Ven 5 – Sam 6 déc. | Bonus 5.1, 5.2, 5.3, puis 5.4 et 5.5 selon le temps |
-| Dim 7 déc. | Rapport final, captures, zip, test sur dossier vierge, envoi avant 23 h 59 |
