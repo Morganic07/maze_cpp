@@ -16,3 +16,21 @@ Vous devez rendre, avant le 7 décembre 23:59 :
         toute proposition de votre part valorisable
         le code permet de générer et sauvegarder au format .mz de nouveaux labyrinthes 
         une révision du format .mz pour que le fichier comporte les informations de manière à lire des labyrinthes de n'importe quelle taille 
+
+
+
+Déclaration d'usage de l'IA : 
+
+vous indiquerez en entête du rapport la manière dont vous avez utilisé l'IA : 
+
+   - pour comprendre différents usages sans génération de code : AUTORISE
+
+  - pour comprendre différents usages avec génération de code : AUTORISE
+
+ - pour résoudre directement des prompt du projet avec génération de code INTERDIT sauf dans certain bonus (donner des exmeples de prompts selon le bonus).
+
+ - pour générer le code solution INTERDIT
+
+ - pour générer les commentaires INTERDIT
+
+ - pour re-factoriser ou simplifier/néttoyer mon code  INTERDIT
