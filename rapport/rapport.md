@@ -23,19 +23,14 @@ J'ai relu, questionné et simplifié/modifié par moi meme les bouts de code gé
 
 ## Indicateurs
 
-| Nombre de tests | Moyenne d'états explorés | Test au maximum | Test au minimum |
-|---|---|---|---|
-| 100 | 104,55 | test n° 4 : 114 états | test n° 9 : 56 états |
-
-Le maze a 114 cases libres : le test maximum a donc visité tout le labyrinthe avant de trouver la sortie. En moyenne, l'agent aléatoire en visite 92 %. Les valeurs changent à chaque lancement, puisque les parcours sont tirés au hasard.
-
 <div class="captures">
 <figure><img src="animation.png"><figcaption>L'agent A en plein parcours</figcaption></figure>
-
-
-\ 
 <figure><img src="resultat.png"><figcaption>Resultats des 100 tests</figcaption></figure>
 </div>
+
+Le maze a 114 cases libres : le test maximum a donc visité tout le labyrinthe avant de trouver la sortie. En moyenne, l'agent aléatoire en visite 91 %. Les valeurs changent à chaque lancement, puisque les parcours sont tirés au hasard.
+
+
 
 ## Bonus
 
