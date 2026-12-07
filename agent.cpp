@@ -1,4 +1,4 @@
-#include <iostream>
+#include <cstdlib> //rand
 #include "agent.h"
 
 Agent::Agent() {

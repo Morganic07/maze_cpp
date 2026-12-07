@@ -53,11 +53,11 @@ C'est ici que se gagne le premier bonus : faire porter toute la logique de l'age
 - [x] **2.2 Tirage aléatoire de l'action** — `srand(time(nullptr))` **une seule fois** dans
   `main`, puis `rand() % nbPossibles`.
   *Critère :* deux lancements successifs donnent des parcours différents.
-- [ ] **2.3 Boucle d'exploration** — de l'entrée jusqu'à la sortie, en comptant les
+- [x] **2.3 Boucle d'exploration** — de l'entrée jusqu'à la sortie, en comptant les
   **états explorés** sous leurs deux définitions :
   - **nombre de pas** : incrémenté à chaque déplacement, retours en arrière compris ;
-  - **nombre de cases distinctes visitées** : un `std::vector<bool> visite(dimX * dimY)`,
-    le compteur n'augmente que lorsqu'une case passe de `false` à `true`.
+  - **nombre de cases distinctes visitées** : un tableau `int passages[21*12]`,
+    le compteur n'augmente que lorsqu'une case passe de 0 à 1 passage.
   Pas de limite de pas : la boucle tourne jusqu'à la sortie.
   *Critère :* l'agent atteint la sortie et le programme affiche les deux compteurs ;
   le nombre de cases distinctes est toujours ≤ au nombre de pas + 1 (la case de départ).

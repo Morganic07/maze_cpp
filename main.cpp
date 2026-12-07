@@ -1,4 +1,6 @@
-#include <iostream>
+#include <iostream> 
+#include <cstdlib> 
+#include <ctime> 
 #include "maze.h"
 #include "agent.h"
 
@@ -6,7 +8,6 @@ int main() {
     srand(time(nullptr)); //Pour que le hasard change à chaque lancement
 
     Maze maze("source.mz", 21, 12);
-
     Agent agent(maze); //agent posé à l'entrée 
 
 
