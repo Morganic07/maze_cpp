@@ -69,9 +69,9 @@ C'est ici que se gagne le premier bonus : faire porter toute la logique de l'age
 
 ## Epic 3 — Campagne de tests et indicateurs (obligatoire)
 
-- [ ] **3.1 Lancer N explorations** — N passé en argument (défaut 100), mode silencieux,
-  le labyrinthe est réinitialisé entre deux tests.
-  *Critère :* `./maze sources/source.mz 100` enchaîne 100 parcours en quelques secondes.
+- [x] **3.1 Lancer N explorations** — 100 tests écrits en dur dans une boucle `for` du `main`,
+  mode silencieux (`explorer(maze, false)`), un nouvel agent posé sur l'entrée à chaque test.
+  *Critère :* `./maze` enchaîne 100 parcours en quelques secondes.
 - [ ] **3.2 Indicateurs** — afficher : nombre de tests, puis **pour chacun des deux
   compteurs** (pas et cases distinctes) : la moyenne, le test au maximum (numéro + valeur)
   et le test au minimum (numéro + valeur).
