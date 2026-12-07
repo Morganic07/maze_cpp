@@ -35,7 +35,7 @@ _
 Un second tableau `asciiMap` contient les caractères (#, E, S, A, espace). Il est rempli une seule fois au chargement, puis mis à jour par `dessinerAgent`, qui remet aussi l'ancienne case de l'agent à sa valeur d'origine (E, S ou couloir)
 
 
-![Labyrinthe au départ](images/depart.png)
+![Labyrinthe au départ](depart.png)
 
 
 
@@ -63,7 +63,7 @@ Le nombre total de pas (retours en arrière compris) est aussi compté
 Avec `explorer(maze, true)`, le maze est redessiné à chaque pas\
 Avec `false` on peut enchainer les tests
 
-![Agent en cours d'exploration](images/animation.png)
+![Agent en cours d'exploration](animation.png)
 *sur le screen on voit l'agent en plein parcours*
 
 
@@ -71,7 +71,7 @@ Avec `false` on peut enchainer les tests
 ## Indicateurs
 
 
-![Résultats des 100 tests](images/resultats.png)
+![Résultats des 100 tests](resultats.png)
 
 
 Le maze a 114 cases libres : le test maximum a donc visité tout le labyrinthe avant de trouver la sortie. En moyenne, l'agent aléatoire en visite 92 %. 
