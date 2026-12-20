@@ -1,18 +1,19 @@
 # Rapport maze Morgane Pina ID4
+
 ## usage de l'ia
-- comprendre des notions 
+
+- comprendre des notions
 - m'aider avec la boucle d'exploration de l'agent
-- m'aider à inclure des images dans ce rapport markdown + convertir ce rapport en pdf 
+- m'aider à inclure des images dans ce rapport markdown + convertir ce rapport en pdf
 
 J'ai relu, questionné et simplifié/modifié par moi meme les bouts de code généré par IA. Je suis entièrement capable de l'expliquer à la ligne près.
 
 ## Fichiers
 
-- `maze.h` et `maze.cpp` : classe **Maze**. Lit le fichier .mz, garde la carte, affiche le labyrinthe en ascii, dit si une case est libre ou si c'est la sortie, et calcule les distances euclidienne et Manhattan.
-- `agent.h` et `agent.cpp` : classe **Agent**. Gère la position (x, y) de l'agent, l'observation des cases voisines, le tirage aléatoire de la direction, le déplacement et la boucle d'exploration.
+- `maze.h` et `maze.cpp` : classe Maze. Lit le fichier .mz, garde la carte, affiche le labyrinthe en ascii, dit si une case est libre ou si c'est la sortie, et calcule les distances euclidienne et Manhattan.
+- `agent.h` et `agent.cpp` : classe Agent. Gère la position (x, y) de l'agent, l'observation des cases voisines, le tirage aléatoire de la direction, le déplacement et la boucle d'exploration.
 - `main.cpp` : charge source.mz, pose l'agent sur l'entrée, lance 100 explorations et affiche les indicateurs.
-
-## Choix d'implémentation
+- [ ]  Choix d'implémentation
 
 - **Tableau à une dimension** : le maze est rangé dans un tableau `map[252]`. La case (x, y) est à l'indice `y*dimX + x`. Dans l'autre sens : `x = indice % dimX` et `y = indice / dimX`.
 - **Affichage ascii** : un second tableau `asciiMap` contient les caractères (#, E, S, A, espace). Il est rempli une seule fois au chargement, puis mis à jour par `dessinerAgent`, qui remet aussi l'ancienne case de l'agent à sa valeur d'origine (E, S ou couloir).
@@ -29,8 +30,6 @@ J'ai relu, questionné et simplifié/modifié par moi meme les bouts de code gé
 </div>
 
 Le maze a 114 cases libres : le test maximum a donc visité tout le labyrinthe avant de trouver la sortie. En moyenne, l'agent aléatoire en visite 91 %. Les valeurs changent à chaque lancement, puisque les parcours sont tirés au hasard.
-
-
 
 ## Bonus
 

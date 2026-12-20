@@ -1,0 +1,16 @@
+Vous devez rendre, avant le 20 décembre 23:59 : 
+
+    dans une archive .zip
+    votre code C++ commenté avec une classe Maze qui permet la lecture du fichier .mz (constructeur par paramètres), l'affichage ascii du labyrinthe (murs,entrée, sortie, position de l'agent). Il vous est recommandé d'utiliser une classe agent (agent.h, agent.cpp) pour gérer les données de l'agent : position de l'agent (fournie par le labyrinthe), gestion de OUVERT et de FERME, et choix du prochain déplacement (prochaine position). 
+    le Makefile qui compile maze.h, maze.cpp, main.cpp, agent.h et agent.cpp
+    1 rapport de 1 page maximum décrivant vos choix d'implementation, et les indicateurs suivant : 
+        le nombre d'états explorés (c'est a dire le nombre d'états dans OUVERT + le nombre d'états dans FERME quand la sortie du labyrinthe est trouvée)
+    cela vous permettra, en analyse de fin de comparer la performance entre l'exploration aléatoire et le parcours en profondeur d'abord.
+    Inchangé : Bonus (à valoriser dans le rapport avec capture d'écran si nécessaire): 
+        le code comporte agent.h et agent.cpp (gestion des coordonées dans le labyrinthe, observation des états, tirage aléatoire de la prochaine action, etc.)
+        élection de la plus belle IHM du monde des ID4 2026
+        la possibilité de changer les point d'entrée et de sortie au hasard (avec statistiques d'exploration)
+        le code comporte une interface de visualisation supplémentaire (notament les stats de parcours par état)
+        toute proposition de votre part valorisable
+        le code permet de générer et sauvegarder au format .mz de nouveaux labyrinthes 
+        une révision du format .mz pour que le fichier comporte les informations de manière à lire des labyrinthes de n'importe quelle taille 
