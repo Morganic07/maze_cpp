@@ -73,7 +73,7 @@ void Agent::deplacer(Maze& maze, char direction) {
 
 
 // boucle d'exploration : observer, choisir, se déplacer, jusqu'a la sortie
-void Agent::explorer(Maze& maze, bool animer) {
+void Agent::explorationAleatoire(Maze& maze, bool animer) {
     nbpas = 0;
     nbcases = 1; //la case de départ compte
 
@@ -112,4 +112,47 @@ int Agent::getnbpas() { //recupere nbpas de explorer()
 
 int Agent::getnbcases() { //recupere nbcases de explorer()
     return nbcases;
+}
+
+
+
+
+
+// parcours en profondeur d'abord
+void Agent::explorationProfondeur(Maze& maze, bool animer) {
+
+    int dimX = maze.getDimX(); //largeur du maze pr calculer l'indice y*dimX+x
+
+    //au départ : ouvert contient seulement la case de l'agent et fermé est vide
+    ouvert[0] = y*dimX + x;
+    nbouvert = 1;
+    nbferme = 0;
+}
+
+//cherche la case dans ouvert, en comparant tt la liste case par case 
+bool Agent::dansOuvert(int numcase) {
+
+    for (int i = 0; i < nbouvert; i++) {
+        if (ouvert[i] == numcase) return true;
+    }
+
+    return false;
+}
+
+//pareil que dansOuvert
+bool Agent::dansFerme(int numcase) {
+
+    for (int i = 0; i < nbferme; i++) {
+        if (ferme[i] == numcase) return true;}
+
+    return false;
+}
+
+
+int Agent::getnbouvert() { //recupere nbouvert de explorationProfondeur()
+    return nbouvert;
+}
+
+int Agent::getnbferme() { //recupere nbferme de explorationProfondeur()
+    return nbferme;
 }

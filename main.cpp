@@ -58,7 +58,7 @@ int main() {
     for (int i = 1; i <= 100; i++) {
 
         Agent agent2(maze);
-        agent2.explorer(maze, false); //false pr enlever l'animation
+        agent2.explorationAleatoire(maze, false); //false pr enlever l'animation
 
         int pas = agent2.getnbpas();
         int cases = agent2.getnbcases();
@@ -95,6 +95,16 @@ int main() {
     std::cout << "Moyenne : " << sommecases / 100.0 << std::endl;
     std::cout << "Max : " << maxcase << " test " << numtestmaxcase << std::endl;
     std::cout << "Min : " << mincase << " test " << numtestmincase << std::endl;
+
+
+    //PARCOURS EN PROFONDEUR
+    Agent agent3(maze); //nouvel agent posé sur l'entrée
+    agent3.explorationProfondeur(maze, true);
+
+    std::cout << std::endl;
+    std::cout << "Parcours en profondeur :" << std::endl;
+    std::cout << "nb de cases dans OUVERT : " << agent3.getnbouvert() << std::endl;
+    std::cout << "nb de cases dans FERME : " << agent3.getnbferme() << std::endl;
 
     return 0;
 }
