@@ -86,19 +86,31 @@ En profondeur d'abord, OUVERT se comporte comme une pile : on traite toujours la
 case ajoutée. Même parti pris rudimentaire : des tableaux `int` de taille 21*12 avec un
 compteur, sans `std::stack` ni `std::vector`.
 
-Nouvelle définition à respecter : **nombre d'états explorés = nombre de cases dans OUVERT
+**Consigne du prof : NE PAS OPTIMISER le DFS ni le code.** On veut l'algorithme du cours,
+écrit de la façon la plus directe, même s'il fait du travail inutile :
 
+- recherche dans OUVERT et FERME par simple boucle `for` sur toute la liste, à chaque fois
+  (pas de tableau « déjà vu » à côté pour répondre plus vite) ;
+- la sortie se teste quand une case est **retirée** d'OUVERT, pas quand elle y est ajoutée
+  (tester à l'ajout serait un raccourci) ;
+- ordre des voisins fixe et arbitraire (haut, bas, gauche, droite), sans chercher à aller
+  vers la sortie (pas de distance, pas d'heuristique) ;
+- pas de fonction récursive, pas d'astuce : une boucle `while`, des tableaux, des compteurs.
+
+Nouvelle définition à respecter : **nombre d'états explorés = nombre de cases dans OUVERT
 + nombre de cases dans FERME au moment où la sortie est trouvée.**
 
 - [ ]  **5.1 Listes OUVERT et FERME** — dans `Agent`, deux tableaux de cases (indice
-  `y*dimX + x`) avec leur taille, et une petite fonction qui dit si une case est déjà
-  dans l'une des deux listes.
+  `y*dimX + x`) avec leur taille, et deux fonctions toutes simples : `dansOuvert(c)` et
+  `dansFerme(c)`, chacune une boucle `for` sur sa liste (non optimisé, voir plus haut).
+  L'initialisation (OUVERT = la case de départ, FERME vide) se fait au début de
+  l'exploration, pas dans le constructeur.
   *Critère :* au départ, OUVERT contient la seule case d'entrée et FERME est vide
   (affichage des deux tailles : 1 et 0).
 - [ ]  **5.2 Boucle en profondeur** — tant que la sortie n'est pas trouvée : retirer la
-  dernière case d'OUVERT, y poser l'agent, la mettre dans FERME, puis ajouter à OUVERT
-  ses voisins libres qui ne sont ni dans OUVERT ni dans FERME. Ordre des voisins fixe
-  (par exemple haut, bas, gauche, droite).
+  dernière case d'OUVERT, y poser l'agent, tester si c'est la sortie, la mettre dans FERME,
+  puis ajouter à OUVERT ses voisins libres qui ne sont ni dans OUVERT ni dans FERME.
+  Ordre des voisins fixe (haut, bas, gauche, droite). Aucune optimisation.
   *Critère :* l'agent atteint la sortie de `source.mz` ; deux lancements donnent
   exactement le même parcours (le parcours en profondeur n'a pas de hasard).
 - [ ]  **5.3 Indicateur : états explorés** — à la sortie, afficher la taille d'OUVERT, celle
