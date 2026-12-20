@@ -1,61 +1,43 @@
 # Rapport maze Morgane Pina ID4 : rendu 2
 
-## Modification par rapport au premier rendu
-
-Pour l'exploration aléatoire, le premier rendu ne donnait qu'un indicateur : le **nombre de nouvelles cases découvertes**. J'ai ajouté le **nombre de pas**, et les 100 tests donnent maintenant les indicateurs pour les deux.
-
-La raison : l'exploration aléatoire sera comparée au DFS, et cette comparaison portera sur le nombre de pas. Il fallait donc que l'exploration aléatoire mesure aussi le nombre de pas.
-
-Concrètement, dans `main.cpp`, la boucle des 100 tests lit `getnbpas()` en plus de `getnbcases()`, et calcule la moyenne, le max et le min pour chacun des deux. Le minimum des pas part d'une très grande valeur, car contrairement au nombre de cases (au plus 252), le nombre de pas n'a pas de plafond. Le code de l'agent n'a pas changé : il comptait déjà les deux.
-
-## usage de l'ia
+## Usage de l'IA
 
 - comprendre des notions
-- m'aider avec la boucle d'exploration de l'agent
-- m'aider à inclure des images dans ce rapport markdown + convertir ce rapport en pdf
+- m'aider à avec la boucle du parcours en profondeur
+- m'aider à mettre en page ce rapport
 
-J'ai relu, questionné et simplifié/modifié par moi meme les bouts de code généré par IA. Je suis entièrement capable de l'expliquer à la ligne près.
+J'ai relu, questionné et simplifié/modifié par moi même les bouts de code générés par IA. Je suis entièrement capable de les expliquer à la ligne près.
 
 ## Fichiers
 
-- `maze.h` et `maze.cpp` : classe Maze. Lit le fichier .mz, garde la carte, affiche le labyrinthe en ascii, dit si une case est libre ou si c'est la sortie, et calcule les distances euclidienne et Manhattan.
-- `agent.h` et `agent.cpp` : classe Agent. Gère la position (x, y) de l'agent, l'observation des cases voisines, le tirage aléatoire de la direction, le déplacement et la boucle d'exploration.
-- `main.cpp` : charge source.mz, pose l'agent sur l'entrée, lance 100 explorations et affiche les indicateurs sur le nombre de pas et sur le nombre de nouvelles cases.
+- `maze.h` / `maze.cpp` : classe Maze. Lit le fichier .mz, garde la carte, l'affiche en ascii, dit si une case est libre ou si c'est la sortie.
+- `agent.h` / `agent.cpp` : classe Agent. Position, exploration aléatoire, et parcours en profondeur avec les listes ouvert et fermé.
+- `main.cpp` : lance 100 explorations aléatoires, puis un parcours en profondeur, et affiche les résultats des deux l'un sous l'autre.
 
 ## Choix d'implémentation
 
-- **Tableau à une dimension** : le maze est rangé dans un tableau `map[252]`. La case (x, y) est à l'indice `y*dimX + x`. Dans l'autre sens : `x = indice % dimX` et `y = indice / dimX`.
-- **Affichage ascii** : un second tableau `asciiMap` contient les caractères (#, E, S, A, espace). Il est rempli une seule fois au chargement, puis mis à jour par `dessinerAgent`, qui remet aussi l'ancienne case de l'agent à sa valeur d'origine (E, S ou couloir).
-- **Simplicité** : on suppose que le fichier .mz est correct. La seule vérification est dans `estLibre` : la case doit être dans le maze, car l'entrée est sur le bord et l'agent regarderait sinon en dehors du tableau.
-- **Agent** : à chaque pas, `observer` range dans un tableau les directions libres (h, b, g, d), `choisir` en tire une au hasard, `deplacer` change x ou y. `explorer` répète jusqu'à la sortie.
-- **Nombre de pas** : chaque déplacement compte pour un pas, retours en arrière compris.
-- **Nombre de nouvelles cases** : une nouvelle case est une case différente visitée, case de départ comprise. Un tableau `passages` compte les passages sur chaque case ; une case est nouvelle au premier passage.
-- **Pas de limite de pas** : l'agent marche au hasard jusqu'à trouver la sortie, sans plafond. Comme la sortie est accessible depuis l'entrée, il finit toujours par l'atteindre, mais le nombre de pas peut être très grand.
-- **Déplacements** : avec `explorer(maze, true)`, le maze est redessiné à chaque pas. Avec `false`, on peut enchaîner les tests.
+- **Tableau à une dimension** : la case (x, y) est à l'indice `y*dimX + x`, et dans l'autre sens `x = indice % dimX`, `y = indice / dimX`. Ouvert et fermé rangent les cases par cet indice.
+- **ouvert et fermé** : deux tableaux `int[21*12]` avec chacun son compteur (`nbcaseouvert`, `nbcaseferme`). Ouvert contient les cases repérées pas encore traitées, fermé les cases déjà traitées. Au départ, ouvert contient l'entrée et fermé est vide.
+- **Pile** : ouvert marche comme une pile, on retire toujours la dernière case ajoutée. C'est ce qui fait aller l'agent au bout d'un couloir avant de revenir à la dernière bifurcation.
+- **Boucle** (`explorationProfondeur`) : tant que la sortie n'est pas trouvée, on retire la dernière case d'ouvert, on y pose l'agent, on teste si c'est la sortie ; sinon elle va dans fermé, et on ajoute à ouvert ses voisins libres qui ne sont ni dans ouvert ni dans fermé, dans l'ordre haut, bas, gauche, droite.
+- **Pas d'optimisation**, comme demandé : `dansOuvert` et `dansFerme` parcourent toute la liste avec une boucle `for`, la sortie est testée quand la case est retirée d'ouvert, il n'y a ni récursion ni heuristique.
+- **Déterministe** : pas de hasard, le parcours est toujours le même. Un seul lancement suffit.
+- **Animation** : avec `animer = true`, le labyrinthe est redessiné à chaque case traitée. Dans un cul-de-sac, l'agent saute directement à la dernière case laissée dans ouvert.
 
-## Indicateurs
-
-Résultat d'un lancement des 100 tests :
+## Indicateur et comparaison
 
 ```
-Indicateurs sur 100 tests (nombre de pas) :
-Moyenne : 7051.64
-Max : 36943 (test 72)
-Min : 333 (test 26)
-
-Indicateurs sur 100 tests (nombre de nouvelles cases) :
-Moyenne : 106.36
-Max : 114 (test 1)
-Min : 51 (test 26)
+PARCOURS ALEATOIRE (100 tests) :                     PARCOURS PROFONDEUR :
+nb de pas          : moyenne 6932, max 44359, min 253  nb de cases dans ouvert : 3
+nb cases diff. exp.: moyenne 104,  max 114,   min 51   nb de cases dans fermé  : 48
+                                                       nb d'etats explores     : 51
 ```
 
-L'écart est très grand entre le meilleur et le pire test (de 333 à 36 943 pas) : l'agent aléatoire revient souvent sur ses pas et peut tourner longtemps dans une partie du labyrinthe.
+La sortie, testée dès qu'elle est retirée d'ouvert, n'est comptée dans aucune des deux listes. Aucune case n'est comptée deux fois.
 
-Le maze a 114 cases libres : le test maximum a donc visité tout le labyrinthe avant de trouver la sortie. En moyenne, l'agent aléatoire en visite 93 %, mais il fait environ 66 pas par nouvelle case (7051 / 106) : la plupart de ses pas le ramènent sur des cases déjà vues.
-
-Les valeurs changent à chaque lancement, puisque les parcours sont tirés au hasard. Le nombre de pas servira de point de comparaison avec le DFS.
+* [ ]  Les deux mesures ne se comptent pas de la même façon : pour l'aléatoire, ce sont les cases différentes visitées par l'agent ; pour le parcours en profondeur, ouvert + fermé compte aussi 3 cases repérées mais jamais visitées
 
 ## Bonus
 
-- Toute la logique de l'agent est dans `agent.h` / `agent.cpp` (coordonnées, observation, tirage aléatoire, déplacement).
-- Animation des déplacements de l'agent, activable ou non par le paramètre `animer` de `explorer`.
+- Toute la logique de l'agent est dans `agent.h` / `agent.cpp` (coordonnées, observation, tirage aléatoire, ouvert et fermé, choix de la prochaine case).
+- Animation des deux explorations, activable par le paramètre `animer`.
