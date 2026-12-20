@@ -98,13 +98,13 @@ int main() {
 
 
     //PARCOURS EN PROFONDEUR
-    Agent agent3(maze); //nouvel agent posé sur l'entrée
+    Agent agent3(maze); 
     agent3.explorationProfondeur(maze, true);
 
     std::cout << std::endl;
     std::cout << "Parcours en profondeur :" << std::endl;
-    std::cout << "nb de cases dans OUVERT : " << agent3.getnbouvert() << std::endl;
-    std::cout << "nb de cases dans FERME : " << agent3.getnbferme() << std::endl;
+    std::cout << "nb de cases dans OUVERT : " << agent3.getnbcaseouvert() << std::endl;
+    std::cout << "nb de cases dans FERME : " << agent3.getnbcaseferme() << std::endl;
 
     return 0;
 }

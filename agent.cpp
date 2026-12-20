@@ -123,36 +123,85 @@ void Agent::explorationProfondeur(Maze& maze, bool animer) {
 
     int dimX = maze.getDimX(); //largeur du maze pr calculer l'indice y*dimX+x
 
-    //au départ : ouvert contient seulement la case de l'agent et fermé est vide
+    //au depart ouvert contient que la case de l'agent et fermé est vide
     ouvert[0] = y*dimX + x;
-    nbouvert = 1;
-    nbferme = 0;
+    nbcaseouvert = 1;
+    nbcaseferme = 0;
+
+    bool sortietrouve = false; //devient true qd on retire la sortie de ouvert
+
+
+    while (sortietrouve == false ) {
+
+        int caseactuelle = ouvert[nbcaseouvert -1]; //lis la case de ouvert qui est a la position nbcaseouvert, donc ce sera la derniere case ajoutée dans ouvert (-1 car l'index commence à 0) 
+        nbcaseouvert--; //on la retire de la liste des cases à traiter
+
+
+
+        //on pose l'agent sur caseactuelle        
+        x = caseactuelle % dimX;
+        y = caseactuelle / dimX;
+        maze.dessinerAgent(x, y);
+
+        //on teste si caseactuelle est la sortie
+        if (maze.estSortie(x, y)) { 
+            sortietrouve = true;
+        } 
+        
+        //si c pas la sortie : 
+        else {
+            //la case actuelle va dans fermé
+            ferme[nbcaseferme] = caseactuelle;
+            nbcaseferme++;
+
+            //rajt dans ouvert les voisins libres qui ne sont ni dans ouvert ni dans fermé
+            //ordre fixe : haut bas gauche droite
+            int haut = (y-1)* dimX+x;
+            if (maze.estLibre(x, y - 1) && dansOuvert(haut) == false && dansFerme(haut) == false) {
+                ouvert[nbcaseouvert] = haut;
+                nbcaseouvert++;
+            }
+            int bas = (y + 1)*dimX+x;
+            if (maze.estLibre(x, y+1) && dansOuvert(bas) == false && dansFerme(bas) == false) {
+                ouvert[nbcaseouvert] = bas;
+                nbcaseouvert++;
+            }
+            int gauche = y*dimX +(x-1);
+            if (maze.estLibre(x-1, y) && dansOuvert(gauche) == false && dansFerme(gauche) == false) {
+                ouvert[nbcaseouvert] = gauche;
+                nbcaseouvert++;
+            }
+            int droite = y*dimX +(x+1);
+            if (maze.estLibre(x+1, y) && dansOuvert(droite) == false && dansFerme(droite) == false) {
+                ouvert[nbcaseouvert] = droite;
+                nbcaseouvert++;
+            }
+        }
+    }
 }
 
 //cherche la case dans ouvert, en comparant tt la liste case par case 
 bool Agent::dansOuvert(int numcase) {
 
-    for (int i = 0; i < nbouvert; i++) {
+    for (int i = 0; i < nbcaseouvert; i++) {
         if (ouvert[i] == numcase) return true;
     }
-
     return false;
 }
 
 //pareil que dansOuvert
 bool Agent::dansFerme(int numcase) {
 
-    for (int i = 0; i < nbferme; i++) {
+    for (int i = 0; i < nbcaseferme; i++) {
         if (ferme[i] == numcase) return true;}
-
     return false;
 }
 
 
-int Agent::getnbouvert() { //recupere nbouvert de explorationProfondeur()
-    return nbouvert;
+int Agent::getnbcaseouvert() { //recupere nbcaseouvert de explorationProfondeur()
+    return nbcaseouvert;
 }
 
-int Agent::getnbferme() { //recupere nbferme de explorationProfondeur()
-    return nbferme;
+int Agent::getnbcaseferme() { //recupere nbcaseferme de explorationProfondeur()
+    return nbcaseferme;
 }

@@ -12,9 +12,9 @@ class Agent {
 
     //parcours en profondeur : une case est rangée par son indice y*dimX + x
     int ouvert[21*12]; //cases repérées mais pas encore traitées
-    int nbouvert; //nombre de cases dans ouvert
+    int nbcaseouvert; //nombre de cases dans ouvert
     int ferme[21*12]; //cases déjà traitées
-    int nbferme; //nombre de cases dans ferlé
+    int nbcaseferme; //nombre de cases dans ferlé
 
   public :
     Agent();
@@ -37,8 +37,8 @@ class Agent {
     bool dansOuvert(int numcase); //true si la case est dans ouvert
     bool dansFerme(int numcase); //true si la case est dans fermé
 
-    int getnbouvert(); //get nb de cases dans ouvert
-    int getnbferme(); //get nb cases dans fermé
+    int getnbcaseouvert(); //get nb de cases dans ouvert
+    int getnbcaseferme(); //get nb cases dans fermé
 };
 
 #endif

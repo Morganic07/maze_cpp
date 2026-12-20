@@ -98,6 +98,7 @@ compteur, sans `std::stack` ni `std::vector`.
 - pas de fonction récursive, pas d'astuce : une boucle `while`, des tableaux, des compteurs.
 
 Nouvelle définition à respecter : **nombre d'états explorés = nombre de cases dans OUVERT
+
 + nombre de cases dans FERME au moment où la sortie est trouvée.**
 
 - [ ]  **5.1 Listes OUVERT et FERME** — dans `Agent`, deux tableaux de cases (indice
@@ -140,22 +141,18 @@ Nouvelle définition à respecter : **nombre d'états explorés = nombre de case
 
 ---
 
-
 ## Rendu
 
-- [ ]  **4.1 Commentaires** — chaque classe, méthode et bloc non évident est commenté.
-- [ ]  **4.2 Rapport (1 page max)** — `rapport/rapport_1page.pdf` : rôle de chaque classe,
+- [ ]  **Commentaires** — chaque classe, méthode et bloc non évident est commenté.
+- [ ]  **Rapport (1 page max)** — `rapport/rapport_1page.pdf` : rôle de chaque classe,
   choix d'implémentation (tableau 1D, affichage ascii, aléatoire, états explorés,
   déplacements), indicateurs de 3.2, captures d'écran et bonus.
-- [ ]  **4.3 Archive `.zip`** — `maze.h`, `maze.cpp`, `main.cpp`, `agent.h`, `agent.cpp`,
+- [ ]  **Archive `.zip`** — `maze.h`, `maze.cpp`, `main.cpp`, `agent.h`, `agent.cpp`,
   `Makefile`, les fichiers `.mz` (ancien et nouveau format), rapport en PDF. Sans `.o`, exécutable ni `.git`.
   *Critère :* dézipper dans un dossier vide, taper `make` puis `./maze` : ça marche du
   premier coup.
 
-
 ---
-
-
 
 ## Epic 6 — Bonus, par rapport intérêt / effort
 
