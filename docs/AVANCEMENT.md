@@ -122,13 +122,13 @@ Nouvelle définition à respecter : **nombre d'états explorés = nombre de case
   `usleep`, paramètre `animer`) : on voit l'agent passer de case en case.
   *Critère :* en mode visuel on suit la progression jusqu'à la sortie ; en mode silencieux
   rien ne s'affiche pendant le parcours.
-- [ ]  **5.5 Comparaison aléatoire / profondeur** — dans `main`, garder la campagne de 100
+- [X]  **5.5 Comparaison aléatoire / profondeur** — dans `main`, garder la campagne de 100
   tests aléatoires (epic 3) et lancer un parcours en profondeur (un seul suffit, il est
   toujours identique). Afficher les deux résultats l'un sous l'autre.
   *Critère :* le programme affiche la moyenne / le max / le min de l'aléatoire et le
   nombre d'états explorés en profondeur. Le rapport précise que les deux mesures ne se
   comptent pas de la même façon (cases distinctes d'un côté, OUVERT + FERME de l'autre).
-- [ ]  **5.6 Rendu 2** — rapport d'une page refait (déclaration d'usage de l'IA en
+- [X]  **5.6 Rendu 2** — rapport d'une page refait (déclaration d'usage de l'IA en
   en-tête, choix d'implémentation, OUVERT / FERME, indicateur, comparaison avec
   l'aléatoire, bonus) en PDF, et nouvelle archive `.zip` : `maze.h`, `maze.cpp`,
   `main.cpp`, `agent.h`, `agent.cpp`, `Makefile`, fichiers `.mz`, rapport. Sans `.o`,
@@ -143,18 +143,18 @@ Nouvelle définition à respecter : **nombre d'états explorés = nombre de case
 
 ## Rendu
 
-- [ ]  **Commentaires** — chaque classe, méthode et bloc non évident est commenté.
-- [ ]  **Rapport (1 page max)** — `rapport/rapport_1page.pdf` : rôle de chaque classe,
+- [X]  **Commentaires** — chaque classe, méthode et bloc non évident est commenté.
+- [X]  **Rapport (1 page max)** — `rapport/rapport_1page.pdf` : rôle de chaque classe,
   choix d'implémentation (tableau 1D, affichage ascii, aléatoire, états explorés,
   déplacements), indicateurs de 3.2, captures d'écran et bonus.
-- [ ]  **Archive `.zip`** — `maze.h`, `maze.cpp`, `main.cpp`, `agent.h`, `agent.cpp`,
+- [X]  **Archive `.zip`** — `maze.h`, `maze.cpp`, `main.cpp`, `agent.h`, `agent.cpp`,
   `Makefile`, les fichiers `.mz` (ancien et nouveau format), rapport en PDF. Sans `.o`, exécutable ni `.git`.
   *Critère :* dézipper dans un dossier vide, taper `make` puis `./maze` : ça marche du
   premier coup.
 
 ---
 
-## Epic 6 — Bonus, par rapport intérêt / effort
+## Bonus
 
 - [ ]  **6.1 Entrée et sortie au hasard** (figure aussi sur la slide 29) — choisir deux cases
   du bord, non murées, avec un voisin libre, puis relancer la campagne de stats.
