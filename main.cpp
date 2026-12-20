@@ -82,27 +82,27 @@ int main() {
         sommecases = sommecases + cases;
     }
 
+
+    //parcoirs en profondeur 
+    Agent agent3(maze);
+    agent3.explorationProfondeur(maze, true);
+
     //affichage nb de pas
     std::cout << std::endl;
-    std::cout << "Indicateurs nb de pas :" << std::endl;
+    std::cout << "PARCOURS ALEATOIRE :" << std::endl;
+
+    std::cout << "nb de pas : " << std::endl;
     std::cout << "moyenne : " << sommepas / 100.0 << std::endl;
     std::cout << "max : " << maxpas << " test " << numtestmaxpas << std::endl;
     std::cout << "min : " << minpas << " test " << numtestminpas << std::endl;
-
-    //affichage nb de nouvelles cases
     std::cout << std::endl;
-    std::cout << "Indicateurs nb de nv cases :" << std::endl;
+    std::cout << "nb cases différentes explorées :" << std::endl;
     std::cout << "Moyenne : " << sommecases / 100.0 << std::endl;
     std::cout << "Max : " << maxcase << " test " << numtestmaxcase << std::endl;
     std::cout << "Min : " << mincase << " test " << numtestmincase << std::endl;
 
-
-    //PARCOURS EN PROFONDEUR
-    Agent agent3(maze); 
-    agent3.explorationProfondeur(maze, true);
-
     std::cout << std::endl;
-    std::cout << "Parcours en profondeur :" << std::endl;
+    std::cout << "PARCOURS PROFONDEUR :" << std::endl;    
     std::cout << "nb de cases dans ouvert : " << agent3.getnbcaseouvert() << std::endl;
     std::cout << "nb de cases dans fermé : " << agent3.getnbcaseferme() << std::endl;
     std::cout << "nb d'etats explores (ouvert + fermé) : " << agent3.getnbcaseouvert() + agent3.getnbcaseferme() << std::endl;

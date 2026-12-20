@@ -143,6 +143,12 @@ void Agent::explorationProfondeur(Maze& maze, bool animer) {
         y = caseactuelle / dimX;
         maze.dessinerAgent(x, y);
 
+        if (animer == true) { //animation
+            system("clear"); //effacer l'écran
+            maze.afficherAscii();
+            usleep(50000); //pause de 0.05s
+        }
+
         //on teste si caseactuelle est la sortie
         if (maze.estSortie(x, y)) { 
             sortietrouve = true;

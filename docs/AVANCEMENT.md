@@ -101,24 +101,24 @@ Nouvelle définition à respecter : **nombre d'états explorés = nombre de case
 
 + nombre de cases dans FERME au moment où la sortie est trouvée.**
 
-- [ ]  **5.1 Listes OUVERT et FERME** — dans `Agent`, deux tableaux de cases (indice
+- [X]  **5.1 Listes OUVERT et FERME** — dans `Agent`, deux tableaux de cases (indice
   `y*dimX + x`) avec leur taille, et deux fonctions toutes simples : `dansOuvert(c)` et
   `dansFerme(c)`, chacune une boucle `for` sur sa liste (non optimisé, voir plus haut).
   L'initialisation (OUVERT = la case de départ, FERME vide) se fait au début de
   l'exploration, pas dans le constructeur.
   *Critère :* au départ, OUVERT contient la seule case d'entrée et FERME est vide
   (affichage des deux tailles : 1 et 0).
-- [ ]  **5.2 Boucle en profondeur** — tant que la sortie n'est pas trouvée : retirer la
+- [X]  **5.2 Boucle en profondeur** — tant que la sortie n'est pas trouvée : retirer la
   dernière case d'OUVERT, y poser l'agent, tester si c'est la sortie, la mettre dans FERME,
   puis ajouter à OUVERT ses voisins libres qui ne sont ni dans OUVERT ni dans FERME.
   Ordre des voisins fixe (haut, bas, gauche, droite). Aucune optimisation.
   *Critère :* l'agent atteint la sortie de `source.mz` ; deux lancements donnent
   exactement le même parcours (le parcours en profondeur n'a pas de hasard).
-- [ ]  **5.3 Indicateur : états explorés** — à la sortie, afficher la taille d'OUVERT, celle
+- [X]  **5.3 Indicateur : états explorés** — à la sortie, afficher la taille d'OUVERT, celle
   de FERME et leur somme.
   *Critère :* les trois nombres s'affichent ; la somme est ≤ 114 (le nombre de cases
   libres de `source.mz`), et aucune case n'est comptée deux fois.
-- [ ]  **5.4 Affichage du parcours** — même mécanisme que 2.4 (`system("clear")` +
+- [X]  **5.4 Affichage du parcours** — même mécanisme que 2.4 (`system("clear")` +
   `usleep`, paramètre `animer`) : on voit l'agent passer de case en case.
   *Critère :* en mode visuel on suit la progression jusqu'à la sortie ; en mode silencieux
   rien ne s'affiche pendant le parcours.
