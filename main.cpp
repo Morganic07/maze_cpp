@@ -103,8 +103,9 @@ int main() {
 
     std::cout << std::endl;
     std::cout << "Parcours en profondeur :" << std::endl;
-    std::cout << "nb de cases dans OUVERT : " << agent3.getnbcaseouvert() << std::endl;
-    std::cout << "nb de cases dans FERME : " << agent3.getnbcaseferme() << std::endl;
+    std::cout << "nb de cases dans ouvert : " << agent3.getnbcaseouvert() << std::endl;
+    std::cout << "nb de cases dans fermé : " << agent3.getnbcaseferme() << std::endl;
+    std::cout << "nb d'etats explores (ouvert + fermé) : " << agent3.getnbcaseouvert() + agent3.getnbcaseferme() << std::endl;
 
     return 0;
 }
