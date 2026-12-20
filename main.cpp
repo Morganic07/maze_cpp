@@ -9,16 +9,12 @@ int main() {
 
     Maze maze("source.mz", 21, 12);
     Agent agent1(maze); //agent posé à l'entrée 
-
-
     maze.afficherAscii();
 
-    std::cout << "distance euclidienne agent-sortie : "
-              << maze.distanceEuclidienne(agent1.getX(), agent1.getY()) << std::endl;
-
-
-    std::cout << "distance de Manhattan agent-sortie : "
-              << maze.distanceManhattan(agent1.getX(), agent1.getY()) << std::endl;
+    std::cout << std::endl;
+    std::cout << "distance euclidienne agent-sortie : "<< maze.distanceEuclidienne(agent1.getX(), agent1.getY()) << std::endl;
+    std::cout << "distance de Manhattan agent-sortie : "<< maze.distanceManhattan(agent1.getX(), agent1.getY()) << std::endl;
+    std::cout << std::endl;
 
 
 
@@ -33,24 +29,40 @@ int main() {
 
 
 
-    //variables pour les indicateurs
-    int somme = 0; //total des pas, pour la moyenne
+    //VARABLES INDICATEURS DE PAS
+    int sommepas = 0; //total des pas pour la moyenne
 
-    //plus grand nombre de pas et numéro du test associé
-    int maxpas = 0;
-    int numtestmaxpas = 0;
-    
+    int maxpas = 0; //plus grand nombre de pas 
+    int numtestmaxpas = 0; //numéro du test qui a fait le plus de pas
+
     int minpas = 1000000000;//valeur de départ énorme le nb de pas n'a pas de plafond n'importe quel test fera moins
-    int numtestminpas = 0;
+    int numtestminpas = 0;//numero du test qui a fait le moins de pas
 
-    //100 explorations
+
+
+    //VARIABNLES IONDICATEURS DE CASES
+    int sommecases = 0; //total des cases, pour la moyenne
+
+    //mm varaibles que pour le nb de pas
+    int maxcase = 0;
+    int numtestmaxcase = 0;
+
+    int mincase = 252; //252 nb max de cases ds le maze donc n'importe quel test fera moins
+    int numtestmincase = 0;
+
+
+
+
+
+    //lancer les 100 tests
     for (int i = 1; i <= 100; i++) {
 
         Agent agent2(maze);
         agent2.explorer(maze, false); //false pr enlever l'animation
 
         int pas = agent2.getnbpas();
-        std::cout << "Test " << i << " : " << pas << " pas" << std::endl;
+        int cases = agent2.getnbcases();
+        std::cout << "Test " << i << " : " << pas << " pas, " << cases << " cases différentes" << std::endl;
 
         if (pas > maxpas) {
             maxpas = pas;
@@ -59,15 +71,30 @@ int main() {
             minpas = pas;
             numtestminpas = i; }
 
-        somme = somme + pas;
+        if (cases > maxcase) {
+            maxcase = cases;
+            numtestmaxcase = i;      }
+        if (cases < mincase) {
+            mincase = cases;
+            numtestmincase = i; }
+
+        sommepas = sommepas + pas;
+        sommecases = sommecases + cases;
     }
 
-    //affichage des indicateurs
+    //affichage nb de pas
     std::cout << std::endl;
-    std::cout << "Indicateurs sur 100 tests (nombre de pas) :" << std::endl;
-    std::cout << "Moyenne : " << somme / 100.0 << std::endl;
-    std::cout << "Max : " << maxpas << " (test " << numtestmaxpas << ")" << std::endl;
-    std::cout << "Min : " << minpas << " (test " << numtestminpas << ")" << std::endl;
+    std::cout << "Indicateurs nb de pas :" << std::endl;
+    std::cout << "moyenne : " << sommepas / 100.0 << std::endl;
+    std::cout << "max : " << maxpas << " test " << numtestmaxpas << std::endl;
+    std::cout << "min : " << minpas << " test " << numtestminpas << std::endl;
+
+    //affichage nb de nouvelles cases
+    std::cout << std::endl;
+    std::cout << "Indicateurs nb de nv cases :" << std::endl;
+    std::cout << "Moyenne : " << sommecases / 100.0 << std::endl;
+    std::cout << "Max : " << maxcase << " test " << numtestmaxcase << std::endl;
+    std::cout << "Min : " << mincase << " test " << numtestmincase << std::endl;
 
     return 0;
 }
